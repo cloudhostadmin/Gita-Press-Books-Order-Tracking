@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Books Order Tracking Portal – Gitapress Gorakhpur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:       #FFFBE8;
+  --cream-dark:  #FFF3C4;
+  --cream-mid:   #FFF7D6;
+  --saffron:     #D4500A;
+  --saffron-lt:  #F07020;
+  --saffron-bg:  #FFF1E6;
+  --maroon:      #7B1C2E;
+  --maroon-mid:  #9B2035;
+  --gold:        #B8860B;
+  --gold-lt:     #D4A017;
+  --gold-bg:     #FFF8DC;
+  --forest:      #1A5C38;
+  --forest-bg:   #E8F5EE;
+  --red:         #B91C1C;
+  --red-bg:      #FEF2F2;
+  --blue:        #1D5EA8;
+  --blue-bg:     #EFF6FF;
+  --border:      #E8CC80;
+  --border-lt:   #F2E0A0;
+  --text:        #2A1A0A;
+  --text-mid:    #4A2C10;
+  --muted:       #8A6A40;
+  --radius:      14px;
+  --radius-sm:   10px;
+  --shadow-lg:   0 24px 64px rgba(90,40,10,0.14);
+  --shadow-hdr:  0 4px 24px rgba(90,40,10,0.10);
+}
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  color:var(--text);
+}
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 15% 0%,  rgba(212,80,10,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 50% at 85% 100%, rgba(184,134,11,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 50%,  rgba(255,243,196,0.4) 0%, transparent 70%);
+  pointer-events:none; z-index:0;
+}
+/* ══ HEADER ══ */
+.site-header {
+  position:relative; z-index:2;
+  background:linear-gradient(160deg, #2A0A0A 0%, #4A1520 45%, #1A0A05 100%);
+  border-bottom:3px solid var(--gold);
+  box-shadow:var(--shadow-hdr);
+  padding:28px 20px 24px;
+  text-align:center;
+  overflow:hidden;
+}
+.site-header::before {
+  content:'';
+  position:absolute; inset:0;
+  background-image:
+    radial-gradient(ellipse 120% 80% at 50% -10%, rgba(212,160,23,0.18) 0%, transparent 60%),
+    radial-gradient(circle at 10% 50%, rgba(212,80,10,0.12) 0%, transparent 40%),
+    radial-gradient(circle at 90% 50%, rgba(212,80,10,0.12) 0%, transparent 40%);
+  pointer-events:none;
+}
+.site-header-inner {
+  position:relative; z-index:1;
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+  max-width:640px; margin:0 auto;
+}
+/* Logo */
+.logo-mark {
+  width:110px; height:110px;
+  display:flex; align-items:center; justify-content:center;
+  filter: drop-shadow(0 6px 20px rgba(212,160,23,0.45));
+}
+.logo-mark img {
+  width:110px; height:110px;
+  object-fit:contain;
+  border-radius:50%;
+}
+/* Wordmark */
+.logo-wordmark { display:flex; flex-direction:column; align-items:center; gap:3px; }
+.logo-name {
+  font-family:'Playfair Display',serif;
+  font-size:36px; font-weight:700;
+  letter-spacing:0.06em; line-height:1.05;
+  background:linear-gradient(135deg, #F5D060 0%, #D4A017 40%, #F0C040 70%, #C8860A 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.logo-place {
+  font-family:'DM Sans',sans-serif;
+  font-size:12px; font-weight:500;
+  letter-spacing:0.32em; text-transform:uppercase;
+  color:rgba(245,210,100,0.65);
+}
+.header-ornament {
+  display:flex; align-items:center; gap:10px;
+  width:100%; max-width:300px; justify-content:center;
+}
+.header-ornament-line {
+  flex:1; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(212,160,23,0.5), transparent);
+}
+.header-ornament-dot {
+  width:5px; height:5px; border-radius:50%;
+  background:var(--gold-lt); box-shadow:0 0 6px rgba(212,160,23,0.6);
+}
+.logo-tagline {
+  font-family:'Lora',serif;
+  font-size:13px; font-style:italic;
+  color:rgba(245,210,100,0.55); letter-spacing:0.06em;
+}
+/* ══ MAIN ══ */
+main {
+  position:relative; z-index:1;
+  flex:1; display:flex; justify-content:center;
+  padding:52px 20px 72px;
+}
+.portal-wrap { width:100%; max-width:620px; }
+.hero { margin-bottom:34px; text-align:center; }
+.hero h2 {
+  font-family:'Playfair Display',serif;
+  font-size:44px; font-weight:700;
+  color:var(--maroon); line-height:1.15; margin-bottom:12px; letter-spacing:-0.01em;
+}
+.hero h2 em {
+  font-style:italic;
+  background:linear-gradient(135deg, var(--saffron) 0%, var(--gold) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.hero p {
+  font-family:'DM Sans',sans-serif;
+  font-size:15px; color:var(--muted); line-height:1.75;
+  max-width:420px; margin:0 auto; font-weight:400;
+}
+/* ══ CARD ══ */
+.card {
+  background:#fff; border-radius:22px;
+  box-shadow:var(--shadow-lg); border:1px solid var(--border-lt); overflow:hidden;
+}
+.card-top-stripe {
+  height:4px;
+  background:linear-gradient(90deg, var(--maroon), var(--saffron-lt), var(--gold-lt), var(--saffron-lt), var(--maroon));
+}
+/* Search */
+.search-section { padding:36px 38px 32px; }
+.search-label {
+  display:block; font-family:'DM Sans',sans-serif;
+  font-size:11px; font-weight:600; color:var(--maroon);
+  letter-spacing:0.13em; text-transform:uppercase; margin-bottom:12px;
+}
+.search-row { display:flex; gap:10px; }
+.search-input-wrap { position:relative; flex:1; }
+.search-input-wrap svg {
+  position:absolute; left:15px; top:50%; transform:translateY(-50%);
+  color:var(--muted); pointer-events:none;
+}
+#orderInput {
+  width:100%; padding:15px 15px 15px 46px;
+  border:1.5px solid var(--border); border-radius:var(--radius-sm);
+  font-family:'DM Sans',sans-serif; font-size:15px; font-weight:500;
+  color:var(--text); background:var(--cream); outline:none;
+  transition:border-color .2s, box-shadow .2s, background .2s;
+  text-transform:uppercase; letter-spacing:0.08em;
+}
+#orderInput::placeholder { text-transform:none; letter-spacing:normal; color:#c8a860; font-weight:400; font-style:italic; }
+#orderInput:focus { border-color:var(--gold); background:#fffef8; box-shadow:0 0 0 4px rgba(184,134,11,0.12); }
+.track-btn {
+  padding:15px 26px;
+  background:linear-gradient(135deg, var(--maroon) 0%, var(--maroon-mid) 100%);
+  color:#fff; border:none; border-radius:var(--radius-sm);
+  font-family:'DM Sans',sans-serif; font-size:14px; font-weight:600;
+  cursor:pointer; display:flex; align-items:center; gap:8px; white-space:nowrap;
+  letter-spacing:0.04em; box-shadow:0 4px 14px rgba(123,28,46,0.3);
+  transition:all .2s;
+}
+.track-btn:hover { background:linear-gradient(135deg,#8B1020 0%,#A02030 100%); transform:translateY(-1px); box-shadow:0 8px 22px rgba(123,28,46,0.38); }
+.track-btn:active { transform:translateY(0); }
+.track-btn:disabled { opacity:.55; cursor:not-allowed; transform:none; box-shadow:none; }
+.track-btn svg { transition:transform .2s; }
+.track-btn:hover svg { transform:translateX(2px); }
+.section-divider { height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent); margin:0 38px; }
+.result-inner { padding:34px 38px; }
+/* Loading */
+.loading-state { display:flex; flex-direction:column; align-items:center; gap:18px; padding:44px 0; }
+.loading-rings { width:52px; height:52px; position:relative; }
+.loading-rings::before,.loading-rings::after { content:''; position:absolute; inset:0; border-radius:50%; border:3px solid transparent; }
+.loading-rings::before { border-top-color:var(--saffron); animation:spin .9s linear infinite; }
+.loading-rings::after  { border-top-color:var(--maroon); animation:spin 1.4s linear infinite reverse; inset:8px; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.loading-state p { font-family:'Lora',serif; font-size:14px; font-style:italic; color:var(--muted); font-weight:500; }
+.loading-steps { display:flex; flex-direction:column; gap:7px; width:100%; max-width:320px; }
+.loading-step {
+  display:flex; align-items:center; gap:10px;
+  font-size:13px; color:var(--muted); padding:9px 15px;
+  background:var(--cream); border-radius:9px; border:1px solid var(--border-lt);
+  opacity:0; transform:translateY(4px); transition:all .35s ease;
+}
+.loading-step.visible { opacity:1; transform:translateY(0); }
+.loading-step.done    { color:var(--forest); }
+/* Error */
+.error-state {
+  display:flex; align-items:flex-start; gap:14px;
+  background:var(--red-bg); border:1px solid #FECACA;
+  border-radius:var(--radius); padding:22px 24px; animation:fadeUp .3s ease;
+}
+.error-icon { width:38px; height:38px; flex-shrink:0; background:#FEE2E2; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; }
+.error-state h4 { font-size:14px; font-weight:600; color:var(--red); margin-bottom:4px; }
+.error-state p  { font-size:13px; color:#991B1B; line-height:1.6; }
+/* Order card */
+.order-card { animation:fadeUp .4s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.order-header { display:flex; align-items:center; gap:15px; margin-bottom:24px; padding-bottom:20px; border-bottom:1px solid var(--border-lt); }
+.order-icon { width:50px; height:50px; flex-shrink:0; background:linear-gradient(135deg,var(--maroon),var(--saffron)); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:22px; box-shadow:0 4px 12px rgba(123,28,46,0.25); }
+.order-meta h3 { font-family:'Playfair Display',serif; font-size:19px; font-weight:700; color:var(--maroon); line-height:1.2; }
+.order-meta p  { font-family:'DM Sans',sans-serif; font-size:13px; color:var(--muted); margin-top:3px; }
+.info-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:24px; }
+.info-cell { background:var(--cream); border:1px solid var(--border-lt); border-radius:11px; padding:15px 17px; }
+.info-cell-label { font-family:'DM Sans',sans-serif; font-size:10px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:0.12em; margin-bottom:6px; }
+.info-cell-value { font-family:'DM Sans',sans-serif; font-size:14px; font-weight:600; color:var(--maroon); line-height:1.4; }
+.info-cell-value.mono { font-family:'Courier New',monospace; font-size:13px; letter-spacing:0.06em; word-break:break-all; color:var(--text-mid); }
+.partner-chip { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:4px 11px; border-radius:20px; margin-top:5px; }
+.chip-indiapost { background:var(--saffron-bg); color:#7A2800; border:1px solid rgba(212,80,10,0.25); }
+.chip-trackon   { background:var(--blue-bg); color:#1D4E8A; border:1px solid #C7DFFB; }
+.chip-unknown   { background:var(--cream-dark); color:var(--muted); border:1px solid var(--border); }
+/* Courier link */
+.courier-link-banner { display:flex; align-items:center; gap:12px; margin-top:20px; padding:15px 18px; background:var(--cream); border:1px solid var(--border-lt); border-radius:11px; }
+.courier-link-banner .clb-icon { font-size:20px; flex-shrink:0; }
+.courier-link-banner .clb-text { flex:1; }
+.courier-link-banner .clb-text p { font-size:12px; color:var(--muted); margin-bottom:3px; }
+.courier-link-banner .clb-text strong { font-size:13px; font-weight:600; color:var(--maroon); }
+.courier-link-banner a { display:inline-flex; align-items:center; gap:6px; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600; padding:9px 18px; border-radius:9px; text-decoration:none; white-space:nowrap; transition:all .2s; }
+.courier-link-banner a:hover { transform:translateY(-1px); }
+.clb-indiapost a { background:var(--saffron-bg); color:#7A2800; border:1px solid rgba(212,80,10,0.25); }
+.clb-indiapost a:hover { background:#FFE6CC; }
+.clb-trackon a { background:var(--blue-bg); color:#1D4E8A; border:1px solid #C7DFFB; }
+.clb-trackon a:hover { background:#DBEAFE; }
+/* Tracking */
+.tracking-section { border:1px solid var(--border-lt); border-radius:var(--radius); overflow:hidden; }
+.live-status { padding:19px; }
+.status-banner { display:flex; align-items:center; gap:12px; padding:15px 17px; border-radius:11px; margin-bottom:18px; }
+.status-banner.delivered  { background:var(--forest-bg); border:1px solid #6EE7A0; }
+.status-banner.out        { background:#EFF6FF; border:1px solid #93C5FD; }
+.status-banner.in-transit { background:#EFF6FF; border:1px solid #93C5FD; }
+.status-banner.dispatched { background:var(--saffron-bg); border:1px solid rgba(212,80,10,0.25); }
+.status-banner.pending    { background:var(--cream-dark); border:1px solid var(--border-lt); }
+.status-dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+.status-dot.pulse { animation:pulse 1.5s ease infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.3)} }
+.dot-green { background:#16A34A; }
+.dot-blue  { background:#2563EB; }
+.dot-amber { background:var(--gold); }
+.dot-gray  { background:#9CA3AF; }
+.status-banner-text h5 { font-family:'Lora',serif; font-size:14.5px; font-weight:600; color:var(--text); }
+.status-banner-text p  { font-family:'DM Sans',sans-serif; font-size:12.5px; color:var(--muted); margin-top:2px; line-height:1.45; }
+.status-banner-icon { margin-left:auto; font-size:20px; }
+/* Timeline */
+.timeline { display:flex; flex-direction:column; }
+.timeline-item { display:flex; gap:14px; position:relative; }
+.timeline-item::before { content:''; position:absolute; left:14px; top:26px; width:2px; bottom:-4px; background:linear-gradient(180deg,var(--border),var(--border-lt)); z-index:0; }
+.timeline-item:last-child::before { display:none; }
+.tl-dot-wrap { flex-shrink:0; width:30px; display:flex; justify-content:center; padding-top:2px; position:relative; z-index:1; }
+.tl-dot { width:14px; height:14px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 2px var(--border); margin-top:4px; }
+.tl-dot.active { width:16px; height:16px; box-shadow:0 0 0 3px var(--saffron); background:var(--saffron)!important; }
+.tl-content { flex:1; padding-bottom:18px; }
+.tl-event { font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600; color:var(--maroon); line-height:1.35; }
+.tl-meta  { font-family:'DM Sans',sans-serif; font-size:12px; color:var(--muted); margin-top:3px; }
+.tl-location { display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:500; background:var(--cream); border:1px solid var(--border-lt); padding:2px 9px; border-radius:20px; margin-top:5px; color:var(--muted); }
+/* Not dispatched */
+.not-dispatched { display:flex; align-items:center; gap:15px; background:var(--gold-bg); border:1px solid rgba(184,134,11,0.3); border-radius:var(--radius); padding:22px 24px; }
+.not-dispatched .nd-icon { font-size:26px; }
+.not-dispatched h4 { font-family:'Lora',serif; font-size:14px; font-weight:600; color:var(--maroon); margin-bottom:3px; }
+.not-dispatched p  { font-family:'DM Sans',sans-serif; font-size:13px; color:var(--text-mid); line-height:1.6; }
+/* Footer */
+footer {
+  position:relative; z-index:1;
+  text-align:center; padding:20px;
+  font-family:'DM Sans',sans-serif; font-size:12px; color:var(--muted); letter-spacing:0.03em;
+  border-top:1px solid var(--border-lt);
+  background:linear-gradient(180deg,#fffef4 0%,#fff9e0 100%);
+}
+footer span {
+  font-family:'Playfair Display',serif; font-weight:600; font-size:13px;
+  background:linear-gradient(90deg,var(--maroon),var(--saffron));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+/* Responsive */
+@media(max-width:600px) {
+  .logo-mark { width:88px; height:88px; }
+  .logo-mark img { width:88px; height:88px; }
+  .logo-name { font-size:28px; }
+  main { padding:32px 14px 54px; }
+  .hero h2 { font-size:34px; }
+  .search-section { padding:26px 22px 24px; }
+  .section-divider { margin:0 22px; }
+  .result-inner { padding:26px 22px; }
+  .search-row { flex-direction:column; }
+  .track-btn { justify-content:center; }
+  .info-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="logo-mark">
+      <img
+        src="https://raw.githubusercontent.com/cloudhostadmin/Gita-Press-Books-Order-Tracking/main/logo.png.jpg"
+        alt="Gitapress Gorakhpur Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <!-- Fallback SVG shown only if image fails to load -->
+      <svg style="display:none;" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" width="110" height="110">
+        <circle cx="55" cy="55" r="53" fill="none" stroke="rgba(212,160,23,0.2)" stroke-width="2"/>
+        <circle cx="55" cy="55" r="50" fill="url(#bgGrad)"/>
+        <circle cx="55" cy="55" r="44" fill="none" stroke="rgba(212,160,23,0.4)" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <circle cx="55" cy="55" r="38" fill="none" stroke="rgba(212,160,23,0.2)" stroke-width="0.8"/>
+        <path d="M22 37 C22 35 23.5 33.5 25.5 33.5 L53 33.5 L53 76.5 L25.5 76.5 C23.5 76.5 22 75 22 73 Z" fill="url(#pageLeft)"/>
+        <path d="M88 37 C88 35 86.5 33.5 84.5 33.5 L57 33.5 L57 76.5 L84.5 76.5 C86.5 76.5 88 75 88 73 Z" fill="url(#pageRight)"/>
+        <rect x="52" y="33.5" width="6" height="43" fill="rgba(0,0,0,0.2)" rx="1"/>
+        <rect x="53.5" y="33.5" width="3" height="43" fill="rgba(255,255,255,0.08)" rx="0.5"/>
+        <line x1="28" y1="43" x2="50" y2="43" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+        <line x1="28" y1="50" x2="50" y2="50" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+        <line x1="28" y1="57" x2="50" y2="57" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+        <line x1="28" y1="64" x2="44" y2="64" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        <line x1="60" y1="43" x2="82" y2="43" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <line x1="60" y1="50" x2="82" y2="50" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <line x1="60" y1="57" x2="82" y2="57" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <line x1="60" y1="64" x2="75" y2="64" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+        <circle cx="55" cy="88" r="3.5" fill="#D4A017"/>
+        <circle cx="45" cy="88" r="2" fill="rgba(212,160,23,0.5)"/>
+        <circle cx="65" cy="88" r="2" fill="rgba(212,160,23,0.5)"/>
+        <circle cx="55" cy="22" r="3" fill="rgba(212,160,23,0.5)"/>
+        <defs>
+          <radialGradient id="bgGrad" cx="50%" cy="35%" r="65%">
+            <stop offset="0%"   stop-color="#5A1020"/>
+            <stop offset="55%"  stop-color="#3A0A18"/>
+            <stop offset="100%" stop-color="#200010"/>
+          </radialGradient>
+          <linearGradient id="pageLeft" x1="22" y1="33.5" x2="53" y2="76.5" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="#D4780A"/>
+            <stop offset="100%" stop-color="#B85C08"/>
+          </linearGradient>
+          <linearGradient id="pageRight" x1="88" y1="33.5" x2="57" y2="76.5" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="#C06808"/>
+            <stop offset="100%" stop-color="#A04E06"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="logo-wordmark">
+      <div class="logo-name">Gitapress</div>
+      <div class="logo-place">Gorakhpur</div>
+    </div>
+    <div class="header-ornament">
+      <div class="header-ornament-line"></div>
+      <div class="header-ornament-dot"></div>
+      <div class="header-ornament-line"></div>
+    </div>
+    <div class="logo-tagline">Books Order Tracking Portal</div>
+  </div>
+</header>
+<main>
+  <div class="portal-wrap">
+    <div class="hero">
+      <h2>Track Your <em>Order</em></h2>
+      <p>Enter your Order ID to see dispatch and delivery details.</p>
+    </div>
+    <div class="card">
+      <div class="card-top-stripe"></div>
+      <div class="search-section">
+        <label class="search-label" for="orderInput">Order ID</label>
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+            <input type="text" id="orderInput" placeholder="e.g. GPHO123456"
+              maxlength="30" autocomplete="off" spellcheck="false"
+              onkeydown="if(event.key==='Enter') trackOrder()">
+          </div>
+          <button class="track-btn" id="trackBtn" onclick="trackOrder()">
+            Track
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="section-divider" id="divider" style="display:none;"></div>
+      <div id="resultArea"></div>
+    </div>
+  </div>
+</main>
+<footer>
+  &copy; 2024 &nbsp;<span>Gitapress Gorakhpur</span>&nbsp; · &nbsp;All rights reserved
+</footer>
+<script>
+const CONFIG = {
+  SHEETS_URL:"https://script.google.com/macros/s/AKfycbzvcnQ7mWjrxX8y8upF3RHcc96wI3V0YcLsRAADVKCgUjVbgsgznlKfzeW-vE2Vu1TS/exec",
+  RAPIDAPI_KEY:"698474b736mshebd869efd3f4b88p17ee98jsn5c3d9666a822",
+  TRACKEASE_HOST:"trackease-api-170-couriers-supported.p.rapidapi.com",
+  COURIER_SLUGS:{indiapost:"india-post-domestic",trackon:"trackon-courier"},
+  DEMO_MODE:false,
+};
+function detectCourier(t){
+  if(!t)return null; t=t.trim().toUpperCase();
+  if(/^(RU|CU|CP|EM|EH|EA|EB|EC|ED|EE|EF|RA|RD|RE|RF|RL|RR|LT|LA|LB|LC|LD|LE|LF)[A-Z0-9]+IN$/.test(t))return"indiapost";
+  if(/^(100|500|200|300|400|600|700|800|900)\d+$/.test(t))return"trackon";
+  if(/^\d{10,15}$/.test(t))return"trackon";
+  return"unknown";
+}
+async function fetchTrackEase(trackingNo,courier){
+  const slug=CONFIG.COURIER_SLUGS[courier]; if(!slug)return null;
+  const res=await fetch(`https://${CONFIG.TRACKEASE_HOST}/${slug}/${encodeURIComponent(trackingNo)}`,{
+    method:"GET",headers:{"x-rapidapi-key":CONFIG.RAPIDAPI_KEY,"x-rapidapi-host":CONFIG.TRACKEASE_HOST,"Content-Type":"application/json"},
+  });
+  if(!res.ok)return null;
+  return parseTrackEaseResponse(await res.json(),trackingNo,courier);
+}
+function parseTrackEaseResponse(data,trackingNo,courier){
+  if(!data)return null;
+  const root=data.tracking_data||data.shipmentData||data.data||data;
+  const rawStatus=root.current_status||root.status||root.Status||root.latest_status||root.trackingStatus||"";
+  const rawEvents=root.tracking_history||root.checkpoints||root.events||root.history||root.scans||root.Scans||[];
+  const events=rawEvents.map(ev=>({
+    status:ev.status||ev.Status||ev.activity||ev.message||ev.ScanType||"Update",
+    location:ev.location||ev.Location||ev.city||ev.ScanCity||ev.ScanOffice||"",
+    date:ev.date||ev.Date||ev.timestamp||ev.EventDate||ev.checkpoint_time||"",
+    time:ev.time||ev.Time||ev.EventTime||"",
+  }));
+  return{trackingNo,courier,status:rawStatus,events};
+}
+async function fetchOrderFromSheet(orderId){
+  const res=await fetch(CONFIG.SHEETS_URL+"?orderId="+encodeURIComponent(orderId)+"&t="+Date.now());
+  if(!res.ok)throw new Error("Sheet fetch failed");
+  return await res.json();
+}
+function getDemoOrder(orderId){
+  const demo={
+    "GPHO123456":{status:"found",orderId:"GPHO123456",customerName:"Rahul Sharma",dispatchDate:"28 Jun 2024",trackingId:"RU123456789IN",deliveryPartner:"India Post"},
+    "GPHO654321":{status:"found",orderId:"GPHO654321",customerName:"Priya Mehta",dispatchDate:"25 Jun 2024",trackingId:"5001234567890",deliveryPartner:"Trackon"},
+    "GPHO999999":{status:"found",orderId:"GPHO999999",customerName:"Amit Kumar",dispatchDate:null,trackingId:null,deliveryPartner:null},
+  };
+  return demo[orderId]||{status:"not_found"};
+}
+function getDemoTracking(trackingNo,courier){
+  if(courier==="indiapost")return{trackingNo,courier,status:"Out for Delivery",events:[
+    {status:"Out for Delivery",location:"Varanasi HO",date:"04 Apr 2026",time:"09:14"},
+    {status:"Arrived at Delivery Office",location:"Varanasi HO",date:"04 Apr 2026",time:"06:30"},
+    {status:"In Transit",location:"Allahabad Sorting Hub",date:"03 Apr 2026",time:"22:10"},
+    {status:"Dispatched from Origin",location:"Delhi NSH",date:"02 Apr 2026",time:"18:40"},
+    {status:"Booked",location:"Delhi GPO",date:"28 Jun 2024",time:"14:05"},
+  ]};
+  return{trackingNo,courier,status:"In Transit",events:[
+    {status:"In Transit",location:"Lucknow Hub",date:"04 Apr 2026",time:"11:30"},
+    {status:"Arrived",location:"Kanpur",date:"03 Apr 2026",time:"19:45"},
+    {status:"Pickup Done",location:"Delhi",date:"01 Apr 2026",time:"16:00"},
+  ]};
+}
+async function trackOrder(){
+  const rawId=document.getElementById("orderInput").value.trim().toUpperCase();
+  if(!rawId){showError("Please enter your Order ID to continue.","No Order ID entered");return;}
+  document.getElementById("trackBtn").disabled=true;
+  document.getElementById("divider").style.display="block";
+  showLoading();
+  try{
+    setStep(0,true);
+    let order;
+    try{order=CONFIG.DEMO_MODE?getDemoOrder(rawId):await fetchOrderFromSheet(rawId);}
+    catch(e){order=getDemoOrder(rawId);}
+    setStep(0,false,true);
+    if(!order||order.status==="not_found"){showError(`No order found with ID <strong>${rawId}</strong>.<br>Please check and try again.`,"Order not found");return;}
+    if(order.status==="error"){showError(order.message||"Server error.","Error");return;}
+    setStep(1,true);
+    const trackingNo=order.trackingId||"";
+    const courier=detectCourier(trackingNo);
+    let live=null;
+    if(trackingNo&&courier!=="unknown"){
+      try{live=CONFIG.DEMO_MODE?(await delay(700),getDemoTracking(trackingNo,courier)):await fetchTrackEase(trackingNo,courier);}
+      catch(e){console.warn("Live tracking failed:",e);}
+    }
+    setStep(1,false,true);setStep(2,true);await delay(250);setStep(2,false,true);
+    renderResult(rawId,order,trackingNo,courier,live);
+  }catch(err){
+    showError("Something went wrong. Please try again.","Connection error");
+  }finally{
+    document.getElementById("trackBtn").disabled=false;
+  }
+}
+const STEPS=[
+  {icon:"📋",label:"Fetching your order..."},
+  {icon:"📡",label:"Fetching courier status..."},
+  {icon:"✨",label:"Preparing results..."},
+];
+function showLoading(){
+  document.getElementById("resultArea").innerHTML=`
+    <div class="result-inner"><div class="loading-state">
+      <div class="loading-rings"></div>
+      <p>Tracking your order — please wait</p>
+      <div class="loading-steps">
+        ${STEPS.map((s,i)=>`<div class="loading-step" id="step${i}">${s.icon} ${s.label}</div>`).join("")}
+      </div>
+    </div></div>`;
+}
+function setStep(i,active,done){
+  const el=document.getElementById("step"+i); if(!el)return;
+  el.classList.add("visible"); if(done)el.classList.add("done");
+}
+function showError(msg,title){
+  document.getElementById("divider").style.display="block";
+  document.getElementById("resultArea").innerHTML=`
+    <div class="result-inner"><div class="error-state">
+      <div class="error-icon">⚠️</div>
+      <div><h4>${title}</h4><p>${msg}</p></div>
+    </div></div>`;
+}
+function renderResult(orderId,order,trackingNo,courier,live){
+  const dispatched=!!trackingNo;
+  const dispDate=order.dispatchDate||"—";
+  const partnerChip=courierChip(courier,trackingNo);
+  let html=`<div class="result-inner"><div class="order-card">
+    <div class="order-header">
+      <div class="order-icon">📦</div>
+      <div class="order-meta"><h3>Order #${orderId}</h3><p>${order.customerName||"Your order details"}</p></div>
+    </div>
+    <div class="info-grid">
+      <div class="info-cell"><div class="info-cell-label">📅 Dispatch Date</div><div class="info-cell-value">${dispDate}</div></div>
+      <div class="info-cell"><div class="info-cell-label">🚚 Delivery Partner</div><div class="info-cell-value">${partnerChip}</div></div>
+      <div class="info-cell" style="grid-column:1/-1"><div class="info-cell-label">🔖 Tracking Number</div><div class="info-cell-value mono">${trackingNo||"Not yet assigned"}</div></div>
+    </div>`;
+  if(!dispatched){
+    html+=`<div class="not-dispatched"><span class="nd-icon">⏳</span>
+      <div><h4>Not yet dispatched</h4>
+      <p>Your order is being prepared. You will receive a tracking number once dispatched — usually within 1–2 business days.</p></div></div>`;
+  }else{
+    html+=buildTrackingSection(trackingNo,courier,live);
+    html+=buildCourierLinkBanner(courier,trackingNo);
+  }
+  html+=`</div></div>`;
+  document.getElementById("resultArea").innerHTML=html;
+}
+function buildTrackingSection(trackingNo,courier,live){
+  const hasLive=live&&live.events&&live.events.length>0;
+  if(!hasLive)return"";
+  const banner=buildStatusBanner(live.status,hasLive);
+  return`<div class="tracking-section"><div class="live-status">${banner}
+    <div class="timeline">${live.events.slice(0,6).map((ev,i)=>buildTimelineItem(ev,i===0)).join("")}</div>
+  </div></div>`;
+}
+function buildStatusBanner(status,hasLive){
+  if(!hasLive||!status)return`<div class="status-banner pending"><span class="status-dot dot-gray"></span>
+    <div class="status-banner-text"><h5>Awaiting Data</h5><p>Could not fetch live status. Use the link below to track.</p></div>
+    <span class="status-banner-icon">❓</span></div>`;
+  const s=status.toLowerCase();
+  if(s.includes("deliver")&&!s.includes("out"))return`<div class="status-banner delivered"><span class="status-dot dot-green"></span>
+    <div class="status-banner-text"><h5>Delivered ✓</h5><p>Your parcel has been delivered successfully.</p></div>
+    <span class="status-banner-icon">✅</span></div>`;
+  if(s.includes("out for delivery")||s.includes("out-for-delivery"))return`<div class="status-banner out"><span class="status-dot dot-blue pulse"></span>
+    <div class="status-banner-text"><h5>Out for Delivery 🚴</h5><p>Your parcel is on its way to you today!</p></div>
+    <span class="status-banner-icon">🚴</span></div>`;
+  if(s.includes("transit")||s.includes("in-transit"))return`<div class="status-banner in-transit"><span class="status-dot dot-blue pulse"></span>
+    <div class="status-banner-text"><h5>In Transit</h5><p>${status}</p></div>
+    <span class="status-banner-icon">🚚</span></div>`;
+  if(s.includes("dispatch")||s.includes("ship")||s.includes("pickup")||s.includes("booked"))return`<div class="status-banner dispatched"><span class="status-dot dot-amber pulse"></span>
+    <div class="status-banner-text"><h5>Dispatched</h5><p>${status}</p></div>
+    <span class="status-banner-icon">📦</span></div>`;
+  return`<div class="status-banner dispatched"><span class="status-dot dot-amber"></span>
+    <div class="status-banner-text"><h5>${status}</h5><p>Your shipment is being processed.</p></div>
+    <span class="status-banner-icon">📋</span></div>`;
+}
+function buildTimelineItem(ev,isLatest){
+  const dotStyle=isLatest?`class="tl-dot active"`:`class="tl-dot" style="background:#E5D4A0"`;
+  const meta=[ev.date,ev.time].filter(Boolean).join(" · ")||"—";
+  const loc=ev.location?`<span class="tl-location">📍 ${ev.location}</span>`:"";
+  return`<div class="timeline-item">
+    <div class="tl-dot-wrap"><div ${dotStyle}></div></div>
+    <div class="tl-content"><div class="tl-event">${ev.status}</div><div class="tl-meta">${meta}</div>${loc}</div>
+  </div>`;
+}
+function courierChip(courier,trackingNo){
+  if(courier==="indiapost")return`<span class="partner-chip chip-indiapost">🇮🇳 India Post</span>`;
+  if(courier==="trackon")  return`<span class="partner-chip chip-trackon">🚚 Trackon</span>`;
+  if(!trackingNo)          return`<span class="partner-chip chip-unknown">⏳ Pending</span>`;
+  return                          `<span class="partner-chip chip-unknown">📦 ${trackingNo}</span>`;
+}
+function buildCourierLinkBanner(courier,trackingNo){
+  if(courier==="indiapost")return`
+    <div class="courier-link-banner clb-indiapost">
+      <span class="clb-icon">🇮🇳</span>
+      <div class="clb-text"><p>Track directly on the official website</p><strong>India Post</strong></div>
+      <a href="https://www.indiapost.gov.in/" target="_blank" rel="noopener">Track Your Order →</a>
+    </div>`;
+  if(courier==="trackon")return`
+    <div class="courier-link-banner clb-trackon">
+      <span class="clb-icon">🚚</span>
+      <div class="clb-text"><p>Track directly on the official website</p><strong>Trackon Courier</strong></div>
+      <a href="https://www.trackon.in/" target="_blank" rel="noopener">Track Your Order →</a>
+    </div>`;
+  return"";
+}
+function delay(ms){return new Promise(r=>setTimeout(r,ms));}
+</script>
+</body>
+</html>
